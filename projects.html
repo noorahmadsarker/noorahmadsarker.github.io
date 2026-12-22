@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Projects – Noor Ahmad Sarker</title>
+  <meta name="description" content="Noor Ahmad Sarker, Analytics Engineer in Dhaka. Power BI, SQL, Excel and Python projects, certifications, experience and research.">
+  <meta property="og:title" content="Projects – Noor Ahmad Sarker">
+  <meta property="og:description" content="Noor Ahmad Sarker, Analytics Engineer in Dhaka. Power BI, SQL, Excel and Python projects, certifications, experience and research.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1e3a'/%3E%3Cpath d='M8 24V15M14 24V9M20 24v-6M26 24v-3' stroke='%23fdba74' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    /* Use the theme the visitor chose last; otherwise follow their device. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) try { t = sessionStorage.getItem("theme"); } catch (e) {}
+      if (!t) { var m = /theme:(dark|light)/.exec(window.name || ""); if (m) t = m[1]; }
+      if (t !== "dark" && t !== "light") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="projects">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-head"><div class="wrap">
+      <h1>Projects</h1>
+      <p>Dashboards and analyses across insurance, retail, hospitality, supply chain and e-commerce. Select a project to see screenshots, the video walkthrough and the live dashboard.</p>
+    </div></section>
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="filters" id="filters" role="group" aria-label="Filter by tool"></div>
+        <p class="sr-only" id="filter-status" aria-live="polite"></p>
+        <div class="card-grid" id="project-grid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
