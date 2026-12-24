@@ -236,10 +236,11 @@ const PROJECTS = [
       { name: "Statistical Analysis", text: "Cleanliness correlates strongly with satisfaction (0.91), while price and capacity show almost none. Regression at 95% confidence confirms cleanliness as the top driver." },
     ],
     videoId: "sR1Wp0fEzpA",
-    embedUrl: "",
+    embedKind: "excel",
+    embedUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQTs_Zx8ge37QoXwdb695I41AQuD0sbct8Ay6EYiRFFbrgc?em=2&ActiveCell='Project%20Dashboard'!A1&wdHideGridlines=True&wdHideHeaders=True&wdInConfigurator=True&wdInConfigurator=True",
+    embedOpenUrl: "https://onedrive.live.com/:x:/g/personal/B524D114A63D4DD8/IQDs_Zx8ge37QoXwdb695I41AfS2Zi51aNUtyn2awcFNk_k?resid=B524D114A63D4DD8!s7c9cfdeced8142fb85f075bebde48e35&ithint=file%2Cxlsx&wdCid=AD670FB9-875F-4BCC-A432-1475A1C64253&migratedtospo=true&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3gvYy9iNTI0ZDExNGE2M2Q0ZGQ4L0lRRHNfWng4Z2UzN1FvWHdkYjY5NUk0MUFmUzJaaTUxYU5VdHluMmF3Y0ZOa19rP09SPVdvcmQuQ09OVEVOVC5OVCZDSUQ9QUQ2NzBGQjktODc1Ri00QkNDLUE0MzItMTQ3NUExQzY0MjUzJkNUPTE3OTgxMzA1MTA3OTk",
     links: [
       { type: "linkedin", label: "View project engagement", url: "https://lnkd.in/p/g2KM6_6b" },
-      { type: "excel", label: "View project on Microsoft Excel", url: "https://shorturl.at/IHAUn" },
     ],
     figure: "41,714",
     figureLabel: "listings in 9 cities",

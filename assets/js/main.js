@@ -350,15 +350,19 @@
         </div>
       </section>
 
-      ${p.embedUrl ? `
+      ${p.embedUrl ? (() => {
+        const xl = p.embedKind === "excel";
+        const open = p.embedOpenUrl || p.embedUrl;
+        return `
       <section class="pd-block">
         <div class="embed-head">
-          <h2 class="block-title" style="margin:0">Live interactive dashboard</h2>
-          <a href="${esc(p.embedUrl)}" ${NEW_TAB}>Open full screen in a new tab ${ICONS.external}</a>
+          <h2 class="block-title" style="margin:0">${xl ? "Live interactive workbook" : "Live interactive dashboard"}</h2>
+          <a href="${esc(open)}" ${NEW_TAB}>Open full screen in a new tab ${ICONS.external}</a>
         </div>
-        <div class="embed"><iframe src="${esc(p.embedUrl)}" title="${esc(p.title)}, interactive Power BI report" loading="lazy" allowfullscreen></iframe></div>
-        <p class="embed-note">Use the buttons and filters inside the report to explore it. It can take a few seconds to load.</p>
-      </section>` : ""}`;
+        <div class="embed${xl ? " embed-excel" : ""}"><iframe src="${esc(p.embedUrl)}" title="${esc(p.title)}, interactive ${xl ? "Excel workbook" : "Power BI report"}" loading="lazy" allowfullscreen></iframe></div>
+        <p class="embed-note">${xl ? "Use the slicers and the sheet tabs inside the workbook to explore it. It can take a few seconds to load." : "Use the buttons and filters inside the report to explore it. It can take a few seconds to load."}</p>
+      </section>`;
+      })() : ""}`;
   }
 
   function wireProjectDetail(root) {
