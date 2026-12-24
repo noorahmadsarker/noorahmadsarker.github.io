@@ -345,6 +345,8 @@ main { display: block; }
 .embed-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .embed-note { font-size: 0.9rem; color: var(--muted); margin-top: 0.75rem; }
 @media (max-width: 640px) { .embed { aspect-ratio: 3 / 4; } }
+.embed.embed-excel { aspect-ratio: auto; height: calc(var(--eh) * var(--es, 0.5) * 1px); position: relative; }
+.embed.embed-excel iframe { position: absolute; top: 0; left: 0; width: calc(var(--ew) * 1px); height: calc(var(--eh) * 1px); transform: scale(var(--es, 0.5)); transform-origin: 0 0; }
 
 .pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .pager a { text-decoration: none; max-width: 46%; }
