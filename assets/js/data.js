@@ -237,10 +237,10 @@ const PROJECTS = [
     ],
     videoId: "sR1Wp0fEzpA",
     embedKind: "excel",
-    embedUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQTs_Zx8ge37QoXwdb695I41AdV7BIUr4sddAvIhRaIRLtU?em=2&ActiveCell='Project%20Dashboard'!A1&wdHideGridlines=True&wdHideHeaders=True&wdInConfigurator=True&wdInConfigurator=True",
+    embedUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQRyZ643uXRkS7rJuqU3i4n3AbzgQjn5ooqPeJYuqHjfOh8?em=2&ActiveCell='Project%20Dashboard'!A1&wdHideGridlines=True&wdHideHeaders=True&wdInConfigurator=True&wdInConfigurator=True",
     embedWidth: 1860,
     embedHeight: 770,
-    embedOpenUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQDs_Zx8ge37QoXwdb695I41Aaa-DNG27RnpDkPjwVXcvbw?e=UOBbsB",
+    embedOpenUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQByZ643uXRkS7rJuqU3i4n3AUSvrb3KuAXvSBs9pSTGiW4?e=6QTPGD",
     links: [
       { type: "linkedin", label: "View project engagement", url: "https://lnkd.in/p/g2KM6_6b" },
     ],
