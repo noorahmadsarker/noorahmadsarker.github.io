@@ -304,8 +304,10 @@
     const details = p.details && p.details.length ? p.details : [p.summary];
     const views = p.views && p.views.length
       ? `<h3 class="views-title">${esc(p.viewsTitle || "Dashboard views")}</h3>
-         <ul class="views">${p.views.map((v) => `<li><b>${esc(v.name)}:</b> ${esc(v.text)}</li>`).join("")}</ul>`
+         <ul class="views${p.views.some((v) => v.icon) ? " has-icons" : ""}">${p.views.map((v) => `<li>${v.icon ? `<span class="v-ico" aria-hidden="true">${esc(v.icon)}</span>` : ""}<b>${esc(v.name)}:</b> ${esc(v.text)}</li>`).join("")}</ul>`
       : "";
+    const closing = (p.closing || [])
+      .map((c) => `<p class="pd-closing">${c.label ? `<b>${esc(c.label)}:</b> ` : ""}${esc(c.text)}</p>`).join("");
     const tech = p.tech && p.tech.length
       ? `<h3 class="views-title">Tech stack</h3><ul class="mini-tags">${p.tech.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
       : "";
@@ -344,6 +346,7 @@
             <h2 class="block-title">Project details</h2>
             ${details.map((t) => `<p>${esc(t)}</p>`).join("")}
             ${views}
+            ${closing}
             ${tech}
           </div>
           ${video}

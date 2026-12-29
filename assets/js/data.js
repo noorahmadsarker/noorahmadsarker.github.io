@@ -74,7 +74,8 @@ const SITE = {
     thumb        thumbnail image (used on cards)
     screenshots  images for the slider: { src, caption }
     details      longer description, one string per paragraph
-    views        report pages or focus areas: { name, text }
+    views        report pages or focus areas: { name, text }, optional icon (emoji)
+    closing      optional text after the views: { label, text }
     viewsTitle   heading for views (default "Dashboard views")
     tech         optional list of tools shown as tags
     videoId      YouTube video id (the part after "youtu.be/")
@@ -106,11 +107,17 @@ const PROJECTS = [
       },
     ],
     details: [
-      "Shield Insurance, a health insurer, needed one clear place to see who its customers are, how they buy, and where its revenue comes from. I built an interactive Power BI report that turns six months of policy data (Nov 2022 – Apr 2023) into simple, decision-ready insights.",
-      "The report has a home page and three pages: General View for headline numbers, location and age mix, and monthly trends; Sales Mode Analysis to compare the four sales channels; and Age Group Analysis to see what each age group buys and is expected to claim. Filters work across every page, and plain-language summaries update automatically with each selection.",
-      "It covers 26,841 customers and about ₹98.9 Cr in revenue, meets all 17 client requirements, and uses a design based on the Shield brand. Offline-Agent leads sales with about 55% of customers, and March 2023 shows a policy spike worth a closer look.",
+      "Shield Insurance, a growing health insurer, needed one consolidated way to understand its customers, sales channels and revenue. This project delivers an interactive Power BI report that turns six months of policy data (Nov 2022 – Apr 2023) into a clear, descriptive view of 26,841 customers and about ₹98.9 Cr in revenue, and meets all 17 client requirements.",
     ],
-    views: [],
+    views: [
+      { icon: "🏠", name: "Home", text: "Central hub linking to every report page." },
+      { icon: "📊", name: "General View", text: "Total customers and revenue, growth versus last month, city and age mix, and monthly trends." },
+      { icon: "🛒", name: "Sales Mode Analysis", text: "Customer and revenue share of the four sales channels, with monthly trends and city-wise mix." },
+      { icon: "👥", name: "Age Group Analysis", text: "Expected settlement, policy and sales mode preferences, and customer trends by age group." },
+    ],
+    closing: [
+      { text: "Filters work across every page, and plain-language summaries update automatically. Offline-Agent leads with about 55% of customers, and March 2023 shows almost double the usual policy volume." },
+    ],
     videoId: "gHv3atM0jjw",
     embedUrl:
       "https://app.powerbi.com/view?r=eyJrIjoiNmQ5M2UxMWItN2YyOS00OGE2LTk1MDUtMGZiODlhNDZlZjNmIiwidCI6Ijk4YzlhMDgxLWUzYjktNGM2ZS05ZDJiLTVkNDcyNTE2YzBlYSIsImMiOjEwfQ%3D%3D",
@@ -205,6 +212,53 @@ const PROJECTS = [
     figure: "4",
     figureLabel: "business functions in one report",
     featured: true,
+  },
+  {
+    slug: "samya-hr-analytics",
+    title: "Samya Logistics HR Analytics: Hiring, Attrition and Pay Insights",
+    tool: "Excel",
+    domain: "HR Management Analytics",
+    summary:
+      "This interactive Excel dashboard turns three years of HR records from Samya Logistics, a fictional company in Bangladesh, into clear answers. HR managers can see who joins, who leaves and why, what people cost, and where to act first. One click filters every page by year, month, department or city.",
+    thumb: "assets/img/projects/samya-hr-thumb.webp",
+    screenshots: [
+      {
+        src: "assets/img/projects/samya-hr-1.webp",
+        caption:
+          "The Executive Overview shows the whole company on one page: headcount, hires, exits, attrition, revenue and job levels. Each card compares this year with last year, and the key findings explain the numbers in plain words.",
+      },
+      {
+        src: "assets/img/projects/samya-hr-2.webp",
+        caption:
+          "The Attrition page shows who leaves, when and why. It separates people who chose to leave from those who were let go, lists the main reasons, and compares departments, so HR can see where to act first.",
+      },
+    ],
+    details: [
+      "Samya Logistics, a fictional logistics company in Bangladesh, ended 2026 with 230 fewer people than a year before. Its HR data sat in many separate lists. This case study brings 36 months of sample data into one interactive Excel dashboard with 28 KPIs, live filters and key findings in plain words.",
+    ],
+    views: [
+      { icon: "❓", name: "Key Questions", text: "Ten management questions with live answers." },
+      { icon: "📊", name: "Executive Overview", text: "Headcount, hires, exits and revenue." },
+      { icon: "📝", name: "Recruiting", text: "Hiring funnel, time to hire and best sources." },
+      { icon: "👥", name: "Diversity", text: "Women and men by department and job level." },
+      { icon: "💰", name: "Compensation", text: "Salary, bonus and pay gap." },
+      { icon: "📅", name: "Leave & Absence", text: "Absenteeism and cost of unused leave." },
+      { icon: "🚪", name: "Attrition", text: "Who leaves, when and why." },
+      { icon: "⭐", name: "Performance", text: "Ratings, 9-box grid and training." },
+    ],
+    closing: [
+      { label: "Key Insight", text: "Attrition almost doubled, from 19.3% to 36.8%. Only 20% of people hired through referrals left within a year, against 53% from agencies." },
+    ],
+    videoId: "4UbNkBC2ra8",
+    embedKind: "excel",
+    embedUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQS3fJJQRsYBSatnlkpKCjT0AftArzWKUsCctqxlbap4p5Q?em=2&ActiveCell='Executive%20Overview'!A1&wdHideGridlines=True&wdHideHeaders=True&wdInConfigurator=True&wdInConfigurator=True",
+    embedWidth: 1920,
+    embedHeight: 840,
+    embedOpenUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQC3fJJQRsYBSatnlkpKCjT0Adl7Z-L52kaVG0_EQz3XrQQ?e=HZcYIZ",
+    links: [],
+    figure: "28",
+    figureLabel: "HR KPIs in one dashboard",
+    featured: false,
   },
   {
     slug: "airbnb-eda",
