@@ -363,6 +363,11 @@ main { display: block; }
 .views li { position: relative; padding-left: 1.15rem; }
 .views li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; border-radius: 2px; background: var(--mark-fill); }
 .views b { color: var(--ink); font-weight: 600; }
+.views.has-icons li { padding-left: 1.85rem; }
+.views.has-icons li::before { content: none; }
+.v-ico { position: absolute; left: 0; top: 0; width: 1.4rem; text-align: center; }
+.pd-closing { margin: 1.2rem 0 0; }
+.pd-closing b { color: var(--ink); font-weight: 600; }
 .video-link { display: inline-flex; align-items: center; gap: 0.35rem; }
 .video-link svg, .embed-head a svg { width: 15px; height: 15px; vertical-align: -2px; }
 
