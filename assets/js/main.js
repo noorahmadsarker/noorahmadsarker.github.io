@@ -355,14 +355,14 @@
 
       ${p.embedUrl ? (() => {
         const xl = p.embedKind === "excel";
-        const open = p.embedOpenUrl || p.embedUrl;
+        const open = xl ? `workbook.html?p=${encodeURIComponent(p.slug)}` : p.embedUrl;
         return `
       <section class="pd-block">
         <div class="embed-head">
           <h2 class="block-title" style="margin:0">${xl ? "Live interactive workbook" : "Live interactive dashboard"}</h2>
           <a href="${esc(open)}" ${NEW_TAB}>Open full screen in a new tab ${ICONS.external}</a>
         </div>
-        <div class="embed${xl ? " embed-excel" : ""}"${xl ? ` style="--ew:${p.embedWidth || 1920};--eh:${p.embedHeight || 1080}"` : ""}><iframe src="${esc(p.embedUrl)}" title="${esc(p.title)}, interactive ${xl ? "Excel workbook" : "Power BI report"}" loading="lazy" allowfullscreen></iframe></div>
+        <div class="embed${xl ? " embed-excel" : ""}"${xl ? ` style="--ew:${p.embedWidth || 1920};--eh:${p.embedHeight || 1080}"` : ""}><iframe src="${esc(p.embedUrl)}" title="${esc(p.title)}, interactive ${xl ? "Excel workbook" : "Power BI report"}" loading="lazy" allowfullscreen${xl ? ' sandbox="allow-scripts allow-same-origin allow-forms"' : ""}></iframe></div>
         <p class="embed-note">${xl ? "Use the slicers and the sheet tabs inside the workbook to explore it. It can take a few seconds to load." : "Use the buttons and filters inside the report to explore it. It can take a few seconds to load."}</p>
       </section>`;
       })() : ""}`;

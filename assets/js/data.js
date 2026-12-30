@@ -80,6 +80,8 @@ const SITE = {
     tech         optional list of tools shown as tags
     videoId      YouTube video id (the part after "youtu.be/")
     embedUrl     Power BI "Publish to web" link for the live dashboard
+                 Excel: OneDrive share link + "&action=embedview&wdHideGridlines=True&wdHideHeaders=True"
+                 (this view has no ribbon, formula bar or row/column headers)
     links        buttons: { type, label, url }
                  type = "linkedin", "github", "excel", "youtube", "web"
     figure / figureLabel  headline number used on placeholder covers
@@ -251,10 +253,9 @@ const PROJECTS = [
     ],
     videoId: "4UbNkBC2ra8",
     embedKind: "excel",
-    embedUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQS3fJJQRsYBSatnlkpKCjT0AftArzWKUsCctqxlbap4p5Q?em=2&ActiveCell='Executive%20Overview'!A1&wdHideGridlines=True&wdHideHeaders=True&wdInConfigurator=True&wdInConfigurator=True",
+    embedUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQC3fJJQRsYBSatnlkpKCjT0AaKCn8ENOhs94BCyjeuoHxc?e=45DTX3&action=embedview&wdHideGridlines=True&wdHideHeaders=True",
     embedWidth: 1920,
     embedHeight: 840,
-    embedOpenUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQC3fJJQRsYBSatnlkpKCjT0Adl7Z-L52kaVG0_EQz3XrQQ?e=HZcYIZ",
     links: [],
     figure: "28",
     figureLabel: "HR KPIs in one dashboard",
@@ -291,10 +292,9 @@ const PROJECTS = [
     ],
     videoId: "sR1Wp0fEzpA",
     embedKind: "excel",
-    embedUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQRyZ643uXRkS7rJuqU3i4n3AbzgQjn5ooqPeJYuqHjfOh8?em=2&ActiveCell='Project%20Dashboard'!A1&wdHideGridlines=True&wdHideHeaders=True&wdInConfigurator=True&wdInConfigurator=True",
+    embedUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQByZ643uXRkS7rJuqU3i4n3AS20oojGORUiIIR8zO6gTxA?e=bqAXUO&action=embedview&wdHideGridlines=True&wdHideHeaders=True",
     embedWidth: 1860,
     embedHeight: 770,
-    embedOpenUrl: "https://1drv.ms/x/c/b524d114a63d4dd8/IQByZ643uXRkS7rJuqU3i4n3AUSvrb3KuAXvSBs9pSTGiW4?e=6QTPGD",
     links: [
       { type: "linkedin", label: "View project engagement", url: "https://lnkd.in/p/g2KM6_6b" },
     ],
