@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>Live workbook – Noor Ahmad Sarker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1e3a'/%3E%3Cpath d='M8 24V15M14 24V9M20 24v-6M26 24v-3' stroke='%23fdba74' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    html, body { height: 100%; margin: 0; background: #eef1f5; color: #0f1e3a; font: 1rem/1.5 system-ui, sans-serif; }
+    #stage { position: relative; min-height: 100%; }
+    #frame { position: absolute; overflow: hidden; background: #fff; }
+    #frame iframe { border: 0; display: block; transform-origin: 0 0; }
+    #msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; text-align: center; }
+    a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <!-- Full-window view of an Excel workbook: workbook.html?p=<project slug> -->
+  <div id="stage"><p id="msg">Loading the workbook…</p></div>
+  <script src="assets/js/data.js"></script>
+  <script>
+    (function () {
+      var slug = new URLSearchParams(location.search).get("p");
+      var p = PROJECTS.find(function (x) { return x.slug === slug && x.embedKind === "excel"; });
+      var stage = document.getElementById("stage"), msg = document.getElementById("msg");
+      if (!p) { msg.innerHTML = 'This workbook was not found.&nbsp;<a href="projects.html">See all projects</a>'; return; }
+      document.title = p.title + " – Live workbook";
+      var W = p.embedWidth || 1920, H = p.embedHeight || 1080;
+      var box = document.createElement("div"), f = document.createElement("iframe");
+      box.id = "frame";
+      f.width = W; f.height = H; f.title = p.title + ", interactive Excel workbook";
+      /* No pop-ups: keeps visitors in this view instead of the full Excel window. */
+      f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms");
+      f.src = p.embedUrl;
+      box.appendChild(f); stage.appendChild(box);
+      function fit() {
+        var w = document.documentElement.clientWidth, h = window.innerHeight;
+        var s = Math.min(w / W, h / H);
+        if (w < 700) s = Math.max(s, 0.45); /* phones: keep it readable and scroll sideways */
+        f.style.transform = "scale(" + s + ")";
+        box.style.width = Math.floor(W * s) + "px"; box.style.height = Math.floor(H * s) + "px";
+        box.style.left = Math.max(0, (w - W * s) / 2) + "px"; box.style.top = Math.max(0, (h - H * s) / 2) + "px";
+      }
+      fit(); addEventListener("resize", fit);
+    })();
+  </script>
+</body>
+</html>
