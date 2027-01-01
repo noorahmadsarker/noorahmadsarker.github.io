@@ -217,7 +217,7 @@
         <div class="card-body">
           <h3><a href="certificate.html?c=${encodeURIComponent(c.slug)}" data-cert="${esc(c.slug)}">${esc(c.title)}</a></h3>
           <div class="card-domain"><b>${esc(c.issuer)}</b>${c.date ? `, ${esc(c.date)}` : ""}</div>
-          <div class="card-foot"><span class="card-cta">View certificate</span></div>
+          <div class="card-foot"><span class="card-cta">View ${esc(c.kind || "certificate")}</span></div>
         </div>
       </article>`;
   }
@@ -679,18 +679,22 @@
       ["Length", c.length],
       ["Issued", c.date],
       ["Expires", c.expires],
+      ["Role", c.role],
+      ["Duration", c.duration],
+      ["Practice hours", c.practiceHours],
+      ["Projects", c.projects],
       ["Credential ID", c.credentialId],
       ["Certification number", c.certNumber],
       ["Registration number", c.regNumber],
     ].filter((r) => r[1]);
     const about = [].concat(c.description || []);
     const image = c.image
-      ? `<img src="${esc(c.image)}" alt="${esc(c.title)} certificate issued to ${esc(SITE.name)}" data-zoom data-fb="cert:${esc(c.slug)}">`
+      ? `<img src="${esc(c.image)}" alt="${esc(c.title)} ${esc(c.kind || "certificate")} issued to ${esc(SITE.name)}" data-zoom data-fb="cert:${esc(c.slug)}">`
       : certCoverHTML(c);
     return `
       <div class="cert-top">
         <div>
-          <span class="badge">${ICONS.award}${esc(c.issuer)} certificate</span>
+          <span class="badge">${ICONS.award}${esc(c.issuer)} ${esc(c.kind || "certificate")}</span>
           <${H} class="cert-title">${esc(c.title)}</${H}>
           ${about.map((t, k) => `<p${k ? "" : ' class="cert-lead"'}>${esc(t)}</p>`).join("")}
           ${c.skills && c.skills.length ? `<h3 class="cert-sub">What it covers</h3><ul class="tag-list">${c.skills.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
